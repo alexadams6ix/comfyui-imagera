@@ -295,7 +295,17 @@ class Model3D(ImageraNode):
         return model["makes"] == "model3d"
 
 
-NODES: tuple[type[ImageraNode], ...] = (TextToImage, EditImage, VectorImage, TextToVideo, ImageToVideo, EditVideo, Speech, MusicAndSound, Model3D)
+NODES: tuple[type[ImageraNode], ...] = (
+    TextToImage,
+    EditImage,
+    VectorImage,
+    TextToVideo,
+    ImageToVideo,
+    EditVideo,
+    Speech,
+    MusicAndSound,
+    Model3D,
+)
 
 
 class Imagera(ComfyExtension):

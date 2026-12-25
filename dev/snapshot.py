@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from imagera_nodes import catalog  # noqa: E402
+from imagera_nodes import catalog  # noqa: E402  (the folder above must be on the path first)
 
 fresh = asyncio.run(catalog.read())
 catalog.SHIPPED.write_text(json.dumps(fresh, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
