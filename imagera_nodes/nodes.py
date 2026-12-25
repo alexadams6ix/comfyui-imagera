@@ -345,7 +345,7 @@ def _stopped() -> bool:
     from server import PromptServer
 
     mine = get_executing_context()
-    executor = getattr(PromptServer.instance.prompt_queue.interrupt_prompt, "__self__", None)
+    executor = getattr(getattr(PromptServer.instance.prompt_queue, "interrupt_prompt", None), "__self__", None)
     for run in getattr(executor, "runs", ()) if mine else ():
         if run.prompt_id == mine.prompt_id:
             return bool(run.interrupted)

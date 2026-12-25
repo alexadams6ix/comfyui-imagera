@@ -1,6 +1,6 @@
 [project]
 name = "imagera"
-version = "0.1.0"
+version = "0.1.1"
 description = "Hosted picture, video, voice, music and 3D models as nodes. Each model shows its own settings, and every run has a price limit."
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
@@ -16,7 +16,7 @@ Documentation = "https://platform.imagera.ai/docs"
 [tool.comfy]
 PublisherId = "imagera"
 DisplayName = "Imagera"
-requires-comfyui = ">=0.10.0"
+requires-comfyui = ">=0.14.0"
 
 [tool.ruff]
 line-length = 140

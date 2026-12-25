@@ -31,7 +31,7 @@ cd ComfyUI/custom_nodes
 git clone https://github.com/alexadams6ix/comfyui-imagera
 ```
 
-Restart ComfyUI. There is nothing else to install: the pack uses two Python packages that ComfyUI already brings.
+Restart ComfyUI. There is nothing else to install: the pack uses two Python packages that ComfyUI already brings. It needs ComfyUI 0.14 (February 2026) or newer.
 
 ## Your key
 
