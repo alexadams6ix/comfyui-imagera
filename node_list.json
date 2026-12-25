@@ -1,0 +1,11 @@
+{
+  "ImageraTextToImage": "Makes pictures from a description.",
+  "ImageraEditImage": "Changes, combines, enlarges or repairs pictures.",
+  "ImageraVectorImage": "Draws logos and illustrations as SVG.",
+  "ImageraTextToVideo": "Makes a clip from a description.",
+  "ImageraImageToVideo": "Makes a clip from pictures.",
+  "ImageraEditVideo": "Changes, extends, enlarges, dubs or cuts out a clip.",
+  "ImageraSpeech": "Reads a text aloud, or gives a recording another voice.",
+  "ImageraMusicAndSound": "Makes songs, background music and sound effects.",
+  "ImageraModel3D": "Makes a 3D model from a description or pictures."
+}
