@@ -38,7 +38,7 @@ MODEL = Result(io.File3DAny.Output("model_file", display_name="model_file", is_o
 _schemas: dict[str, tuple[float, io.Schema]] = {}
 
 
-class Run(io.ComfyNode):
+class ImageraNode(io.ComfyNode):
     """Runs one hosted model: settings in, price checked, files out."""
 
     title: str
@@ -195,7 +195,7 @@ def _draws(model: Model) -> bool:
     return "vector-output" in model["jobs"]
 
 
-class TextToImage(Run):
+class TextToImage(ImageraNode):
     title = "Text to Image"
     about = "Makes pictures from a description."
     gives = PICTURES
@@ -206,7 +206,7 @@ class TextToImage(Run):
         return model["makes"] == "image" and not _draws(model) and not fields.needs_file(model)
 
 
-class EditImage(Run):
+class EditImage(ImageraNode):
     title = "Edit Image"
     about = "Changes, combines, enlarges or repairs pictures. Connect one or more."
     gives = PICTURES
@@ -217,7 +217,7 @@ class EditImage(Run):
         return model["makes"] == "image" and not _draws(model) and fields.takes(model, "image")
 
 
-class VectorImage(Run):
+class VectorImage(ImageraNode):
     title = "Vector Image (SVG)"
     about = "Draws logos and illustrations as SVG, sharp at every size."
     gives = DRAWINGS
@@ -227,7 +227,7 @@ class VectorImage(Run):
         return _draws(model)
 
 
-class TextToVideo(Run):
+class TextToVideo(ImageraNode):
     title = "Text to Video"
     about = "Makes a clip from a description. Many models add sound."
     gives = VIDEO
@@ -238,7 +238,7 @@ class TextToVideo(Run):
         return model["makes"] == "video" and not fields.needs_file(model)
 
 
-class ImageToVideo(Run):
+class ImageToVideo(ImageraNode):
     title = "Image to Video"
     about = "Makes a clip from pictures: a first frame, a first and a last one, references, or a face and a voice."
     gives = VIDEO
@@ -249,7 +249,7 @@ class ImageToVideo(Run):
         return model["makes"] == "video" and fields.takes(model, "image")
 
 
-class EditVideo(Run):
+class EditVideo(ImageraNode):
     title = "Edit Video"
     about = "Changes, extends, enlarges, dubs or cuts out a clip you connect."
     gives = VIDEO
@@ -260,7 +260,7 @@ class EditVideo(Run):
         return model["makes"] == "video" and fields.takes(model, "video")
 
 
-class Speech(Run):
+class Speech(ImageraNode):
     title = "Speech"
     about = "Reads a text aloud, or gives a recording another voice."
     gives = SOUND
@@ -273,7 +273,7 @@ class Speech(Run):
         return model["makes"] == "audio" and any("speech" in job or "voice" in job or "dialogue" in job for job in model["jobs"])
 
 
-class MusicAndSound(Run):
+class MusicAndSound(ImageraNode):
     title = "Music and Sound"
     about = "Makes songs, background music and sound effects, from words, a clip or another song."
     gives = SOUND
@@ -284,7 +284,7 @@ class MusicAndSound(Run):
         return model["makes"] == "audio" and not Speech.does(model)
 
 
-class Model3D(Run):
+class Model3D(ImageraNode):
     title = "3D Model"
     about = "Makes a 3D model from a description or pictures. Most give a GLB file."
     gives = MODEL
@@ -295,7 +295,7 @@ class Model3D(Run):
         return model["makes"] == "model3d"
 
 
-NODES: tuple[type[Run], ...] = (TextToImage, EditImage, VectorImage, TextToVideo, ImageToVideo, EditVideo, Speech, MusicAndSound, Model3D)
+NODES: tuple[type[ImageraNode], ...] = (TextToImage, EditImage, VectorImage, TextToVideo, ImageToVideo, EditVideo, Speech, MusicAndSound, Model3D)
 
 
 class Imagera(ComfyExtension):
