@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 import aiohttp
 import certifi
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 HOME = os.environ.get("IMAGERA_BASE_URL", "https://api.imagera.ai").rstrip("/")
 KEYS_PAGE = "https://platform.imagera.ai/keys"
 SETTING = "Imagera.Account.APIKey"
