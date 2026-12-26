@@ -79,6 +79,7 @@ COMFYUI=/path/to/ComfyUI python -m unittest tests/test_in_comfyui.py
 
 ## More
 
+- [Step-by-step guide for ComfyUI](https://platform.imagera.ai/docs/integrations#comfyui)
 - [API documentation](https://platform.imagera.ai/docs)
 - [What one second of AI video costs, 40 models compared](https://imagera.ai/ai-video-price-index)
 - [The same models in Claude, ChatGPT and Cursor, over MCP](https://imagera.ai/mcp)
