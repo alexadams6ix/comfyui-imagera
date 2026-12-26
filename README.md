@@ -26,6 +26,10 @@ Pictures, video and sound go in and out as ComfyUI's own types. You can feed the
 
 ## Install
 
+In [ComfyUI-Manager](https://github.com/Comfy-Org/ComfyUI-Manager), open Custom Nodes Manager, search for Imagera and press Install.
+
+Or by hand:
+
 ```
 cd ComfyUI/custom_nodes
 git clone https://github.com/alexadams6ix/comfyui-imagera
